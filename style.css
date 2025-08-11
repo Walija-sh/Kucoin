@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+html , body{
+    height: 100%;
+    width: 100%;
+}
+html{
+    scroll-behavior: smooth;
+}
+:root{
+    --accent:#5ABAA4;
+    --btn-shadow:#6DAD9C;
+    --bg:#FFFFFF;
+    --text:#0D1217;
+}
+
+body{
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    overflow-x: hidden;
+    background: var(--bg);
+}
+
+a{
+    text-decoration: none;
+}
+button{
+    border: none;
+    background: none;
+    font-family: "Inter", sans-serif;
+}
+img{
+    width: 100%;
+    height: 100%;
+}
+h1,h2,h3,h4,h5,h6{
+    font-family: "Inter", sans-serif;
+}
+p,button,a{
+    font-family: "Inter", sans-serif;
+}
+ul{
+    list-style: none;
+}
+p{
+    line-height: 1.5;
+}
+.cust-btn{
+    background: var(--accent);
+    border-radius: 5px;
+    box-shadow: 0 0 4px  var(--btn-shadow);
+    font-weight: 800;
+    color: white;
+}
+nav{
+    background: var(--bg);
+    box-shadow: 0 2px 5px #0d121729;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+}
+.nav-logo{
+    max-width: 120px;
+}
+.nav-menu{
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    background: var(--bg);
+    z-index: 100;
+    transform: translateX(200%);
+    transition: all .5s ease;
+    max-width: 400px;
+
+}
+.nav-menu.active{
+transform: translateX(0%);
+}
+.nav-menu-toggler,.nav-close{
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+
+}
+.nav-close{
+    display: flex;
+    justify-content: flex-end;
+}
+.nav-menu a{
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+}
+.nav-list{
+display: grid;
+gap: 1rem;
+}
+.nav-list a{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.nav-list a span{
+    display: inline-block;
+}
+.nav-btns{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+.nav-btns .cust-btn{
+    padding: 10px 20px;
+}
+.nav-btns .cust-btn {
+    color: white;
+}
+/* hero */
+main{
+    padding: 40px 20px;
+    display: grid;
+    gap: 2rem;
+}
+.main-content{
+    display: grid;
+    gap: 1rem;
+}
+.main-content h1{
+    font-size: 2rem;
+    font-weight:500;
+    line-height: 1.2;
+}
+.main-content p{
+    font-size: 1rem;
+    font-weight: 400;
+}
+.main-content .cust-btn{
+    display: inline-block;
+    max-width: 170px;
+    text-align: center;
+    padding: 10px 40px;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+}
+.main-img{
+    max-width: 400px;
+    justify-self: center;
+}
+
+
+@media screen and (min-width:768px) {
+    nav{
+        gap: 1rem;
+        padding-inline: 40px;
+    }
+    .nav-logo{
+        max-width: 200px;
+    }
+    .nav-menu{
+        position: static;
+        padding: 0;
+        background: transparent;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-grow: 1;
+        max-width: none;
+        gap: 2rem;
+        transform: translateX(0);
+    }
+    .nav-menu a{
+        font-size: 16px;
+    }
+    .nav-close,.nav-menu-toggler{
+        display: none;
+    }
+    .nav-list{
+        display: flex;
+        align-items: center;
+        flex-grow: 1;
+        justify-content: space-between;
+        max-width: 600px;
+
+    }
+    .nav-btns{
+        margin-top: 0;
+        flex-direction: row;
+    }
+    main{
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-block: 80px;
+      padding-inline: 80px;
+    }
+    .main-content h1{
+        font-size: 3.5rem;
+    }
+    .main-content p{
+        font-size: 1.2rem;
+    }
+    .main-content .cust-btn{
+        max-width: none;
+        width: fit-content;
+        font-size: 1.2rem;
+    }
+    
+    .main-content{
+        max-width: 400px;
+        gap: 2rem;
+    }
+    .main-img{
+        width: 100%;
+        justify-self: center;
+    }
+}
+@media screen and (min-width:1200px) {
+     .nav-menu a{
+        font-size: 18px;
+    }
+    main{
+        padding-top: 120px;
+    }
+    .main-content{
+        max-width:500px;
+    }
+      .main-content h1{
+        font-size: 4.2rem;
+    }
+    .main-content p{
+        font-size: 1.8rem;
+    }
+    .main-content .cust-btn{
+        padding-block: 15px;
+        padding-inline: 50px;
+    }
+}

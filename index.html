@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="title">KuCoin</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="shortcut icon" href="./assets/fav.png" type="image/x-icon">
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">
+      <img src="./assets/logo.png" alt="" id="logo-img">
+    </div>
+
+    <div class="nav-menu">
+      <div class="nav-close">
+        <span><i class="ri-close-line"></i></span>
+      </div>
+
+      <ul class="nav-list">
+        <li><a href="#" data-i18n="buy_crypto"><p> Acheter Crypto </p> <span><i class="ri-arrow-down-s-line"></i></span></a></li>
+        <li><a href="#" data-i18n="markets"><p> Marchés </p> <span><i class="ri-arrow-down-s-line"></i></span></a></li>
+        <li><a href="#" data-i18n="trade"><p> Trade </p> <span><i class="ri-arrow-down-s-line"></i></span></a></li>
+        <li><a href="#" data-i18n="earn"><p> Gagner </p> <span><i class="ri-arrow-down-s-line"></i></span></a></li>
+        <li><a href="#" data-i18n="finance"><p> NFT </p></a></li>
+      </ul>
+
+      <div class="nav-btns">
+        <a href="#" data-i18n="login">Connexion</a>
+        <a href="#" class="cust-btn" data-i18n="signup">S'inscrire</a>
+      </div>
+    </div>
+
+    <div class="nav-menu-toggler">
+      <span><i class="ri-menu-line"></i></span>
+    </div>
+  </nav>
+
+  <main>
+    <div class="main-content">
+      <h1 data-i18n="main_heading">Commencez la sécurisation du compte</h1>
+      <p data-i18n="main_paragraph">Suivez les étapes pour protéger votre compte</p>
+      <a href="#" class="cust-btn" data-i18n="get_started">Commencer</a>
+    </div>
+    <div class="main-img">
+      <img src="./assets/hero.png" alt="hero image" id="hero-img">
+    </div>
+  </main>
+
+
+ <script>
+const translations = {
+  en: {
+    title: 'KuCoin',
+    buy_crypto: 'Buy crypto',
+    markets: 'Markets',
+    trade: 'Trade',
+    earn: 'Earn',
+    finance: 'NFT',
+    login: 'Login',
+    signup: 'Sign up',
+    main_heading: 'Start securing your account',
+    main_paragraph: 'Follow the steps to protect your account',
+    get_started: 'Get started',
+    'logo-alt': 'Logo',
+    'hero-alt': 'Hero image'
+  },
+  fr: {
+    title: 'KuCoin',
+    buy_crypto: 'Acheter Crypto',
+    markets: 'Marchés',
+    trade: 'Trade',
+    earn: 'Gagner',
+    finance: 'NFT',
+    login: 'Connexion',
+    signup: "S'inscrire",
+    main_heading: 'Commencez la sécurisation du compte',
+    main_paragraph: 'Suivez les étapes pour protéger votre compte',
+    get_started: 'Commencer',
+    'logo-alt': 'Logo',
+    'hero-alt': 'Image'
+  },
+  de: {
+    title: 'KuCoin',
+    buy_crypto: 'Krypto kaufen',
+    markets: 'Märkte',
+    trade: 'Handeln',
+    earn: 'Verdienen',
+    finance: 'NFT',
+    login: 'Anmelden',
+    signup: 'Registrieren',
+    main_heading: 'Beginnen Sie, Ihr Konto zu sichern',
+    main_paragraph: 'Befolgen Sie die Schritte, um Ihr Konto zu schützen',
+    get_started: 'Loslegen',
+    'logo-alt': 'Logo',
+    'hero-alt': 'Bild'
+  },
+  lb: {
+    title: 'KuCoin',
+    buy_crypto: 'Krypto kaafen',
+    markets: 'Mäert',
+    trade: 'Handelen',
+    earn: 'Verdéngen',
+    finance: 'NFT',
+    login: 'Aschreiwen',
+    signup: 'Umellen',
+    main_heading: 'Ufänken Äre Kont ze sécheren',
+    main_paragraph: 'Follegt d\'Schrëtt fir Äre Kont ze schützen',
+    get_started: 'Ufänken',
+    'logo-alt': 'Logo',
+    'hero-alt': 'Bild'
+  }
+};
+
+function detectLang() {
+  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+  const code = nav.toLowerCase();
+
+  if (code.startsWith('fr')) return 'fr';
+  if (code.startsWith('de')) return 'de';
+  if (code.startsWith('lb')) return 'lb';
+  if (code.includes('lu')) {
+    if (code.startsWith('fr')) return 'fr';
+    if (code.startsWith('de')) return 'de';
+    return 'lb';
+  }
+  return 'en';
+}
+
+function applyTranslation(lang) {
+  const dict = translations[lang] || translations.en;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) {
+      // If it has a <p> child, only replace the <p> text
+      if (el.querySelector('p')) {
+        el.querySelector('p').textContent = dict[key];
+      } 
+      // If it's an input/textarea, change placeholder
+      else if (el.tagName.toLowerCase() === 'input' || el.tagName.toLowerCase() === 'textarea') {
+        el.placeholder = dict[key];
+      }
+      // Otherwise, replace text directly
+      else {
+        el.textContent = dict[key];
+      }
+    }
+  });
+
+  if (dict['title']) document.title = dict['title'];
+
+  const logo = document.getElementById('logo-img');
+  if (logo && dict['logo-alt']) logo.alt = dict['logo-alt'];
+
+  const hero = document.getElementById('hero-img');
+  if (hero && dict['hero-alt']) hero.alt = dict['hero-alt'];
+}
+
+(function initI18n() {
+  const lang = detectLang();
+  applyTranslation(lang);
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const menuToggler = document.querySelector('.nav-menu-toggler');
+  const menuClose = document.querySelector('.nav-close');
+  const navMenu = document.querySelector('.nav-menu');
+
+  menuToggler.addEventListener('click', () => {
+    navMenu.classList.add('active');
+  });
+  menuClose.addEventListener('click', () => {
+    navMenu.classList.remove('active');
+  });
+});
+</script>
+
+
+</body>
+</html>
